@@ -1,0 +1,17 @@
+name: TikTok Monitor
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Run script
+        run: |
+          pip install requests
+          python bot.py
